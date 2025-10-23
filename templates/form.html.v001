@@ -1,0 +1,150 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SMILE Mentor Student Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .banner {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #progressContainer {
+            width: 100%;
+            background-color: #f3f3f3;
+            border: 1px solid #ccc;
+            height: 20px;
+            margin-top: 20px;
+            display: none;
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        #progressBar {
+            width: 0;
+            height: 100%;
+            background-color: #4caf50;
+            transition: width 30s linear;
+        }
+        #resultsContainer {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <img src="https://www.popsci.com/wp-content/uploads/2019/03/18/IMIUZJ2R647LERKSW7FG4EVBGY.jpg" alt="Banner Image" class="banner">
+
+        <h1>SMILE Mentor Student Profile</h1>
+
+        <form id="userForm" method="POST">
+            <label for="location">Location:</label>
+            <input type="text" id="location" name="location" required>
+
+            <label for="education_level">Education Level:</label>
+            <select id="education_level" name="education_level" required>
+                <option value="K-12">K-12</option>
+                <option value="College">College</option>
+                <option value="Master">Master</option>
+            </select>
+
+            <label for="education_experience">Education Experience/Grade Level:</label>
+            <input type="text" id="education_experience" name="education_experience" required>
+
+            <label for="language">Preferred Language:</label>
+            <input type="text" id="language" name="language" required>
+
+            <label for="subject1">Interested School Subject #1:</label>
+            <input type="text" id="subject1" name="subject1" required>
+
+            <label for="subject2">Interested School Subject #2:</label>
+            <input type="text" id="subject2" name="subject2" required>
+
+            <label for="book1">Title of Recent Book Read #1:</label>
+            <input type="text" id="book1" name="book1" required>
+
+            <label for="book2">Title of Recent Book Read #2:</label>
+            <input type="text" id="book2" name="book2" required>
+
+            <label for="hobbies">Hobbies:</label>
+            <input type="text" id="hobbies" name="hobbies" required>
+
+            <label for="digital_skills">Digital Skills:</label>
+            <input type="text" id="digital_skills" name="digital_skills" required>
+
+            <label for="last_writing">Topic of Your Most Recent Writing:</label>
+            <input type="text" id="last_writing" name="last_writing" required>
+
+            <label for="interest_in">Other Interests:</label>
+            <input type="text" id="interest_in" name="interest_in" required>
+
+            <button id="submitButton" type="button" onclick="submitForm()">Submit</button>
+        </form>
+
+        <div id="progressContainer">
+            <div id="progressBar"></div>
+        </div>
+
+        <div id="resultsContainer">
+            <h2>Mentor Suggestions</h2>
+            <div id="resultsContent"></div>
+        </div>
+
+        <!-- Move essayButton below the results container -->
+        <button id="essayButton" style="display: none;" onclick="showEssay()">Future Essay Sample</button>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

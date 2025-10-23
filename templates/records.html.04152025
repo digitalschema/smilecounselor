@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SMILE Mentor - View Records</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        table, th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background-color: #f2f2f2; }
+        h1 { color: #333; }
+        .download-btn { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>SMILE Mentor Records</h1>
+    <a href="/download-records/" class="download-btn">Download as CSV</a>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Education Experience</th>
+            <th>Language</th>
+            <th>School Subjects</th>
+            <th>Book Titles</th>
+            <th>Hobbies</th>
+            <th>Digital Skills</th>
+            <th>Last Writing</th>
+            <th>Interest In</th>
+            <th>Detailed Comments</th>
+            <th>Book Recommendations</th>
+            <th>Research Questions</th>
+            <th>Places to Visit</th>
+            <th>Entrepreneurship Opportunities</th>
+            <th>Essay</th>
+        </tr>
+        {% for record in records %}
+        <tr>
+            {% for value in record %}
+            <td>{{ value }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+

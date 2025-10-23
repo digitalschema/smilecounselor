@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SMILE COACH2 Personalized Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #333;
+            text-align: center;
+        }
+        h3 {
+            color: #555;
+            margin-top: 20px;
+        }
+        p, ul {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            white-space: pre-line; /* This will respect newlines and preserve line breaks */
+        }
+        ul {
+            padding-left: 20px;
+        }
+        ul li {
+            margin-bottom: 10px;
+        }
+        .section {
+            margin-top: 40px;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        img {
+            width: 100%;
+            height: auto;
+            margin-top: 40px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SMILE COACH2 Personalized Report</h1>
+
+        <!-- Detailed Comments Section -->
+        <div class="section">
+            <h2>Detailed Comments</h2>
+            <p>{{ response | safe }}</p>
+        </div>
+
+        <!-- Book Recommendations Section -->
+        {% if profile['book_titles'][0] or profile['book_titles'][1] %}
+        <div class="section">
+            <h2>Book Recommendations</h2>
+            <ul>
+                {% if profile['book_titles'][0] %}
+                    <li>{{ profile['book_titles'][0] }}</li>
+                {% endif %}
+                {% if profile['book_titles'][1] %}
+                    <li>{{ profile['book_titles'][1] }}</li>
+                {% endif %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <!-- Suggested Locations Section -->
+        {% if suggested_locations %}
+        <div class="section">
+            <h2>Suggested Locations to Visit</h2>
+            <ul>
+                {% for location in suggested_locations %}
+                    <li>{{ location }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <!-- Research Questions Section -->
+        {% if academic_research_questions or creative_research_questions %}
+        <div class="section">
+            <h2>Research Questions</h2>
+
+            <!-- Academic Research Questions -->
+            {% if academic_research_questions %}
+            <h3>Related to Your Academic Interests:</h3>
+            <ul>
+                {% for question in academic_research_questions %}
+                    <li>{{ question }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            <!-- Creative Research Questions -->
+            {% if creative_research_questions %}
+            <h3>Creative Research Questions:</h3>
+            <ul>
+                {% for question in creative_research_questions %}
+                    <li>{{ question }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- Parks and Hiking Trails Section -->
+        {% if parks %}
+        <div class="section">
+            <h2>Parks and Hiking Trails</h2>
+            <ul>
+                {% for park in parks %}
+                    <li>{{ park }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <!-- Entrepreneurship Opportunities Section -->
+        {% if entrepreneurship_opportunities %}
+        <div class="section">
+            <h2>Entrepreneurship Opportunities</h2>
+            <ul>
+                {% for opportunity in entrepreneurship_opportunities %}
+                    <li>{{ opportunity }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <img src="https://www.popsci.com/wp-content/uploads/2019/03/18/IMIUZJ2R647LERKSW7FG4EVBGY.jpg" alt="SMILE COACH2 Report Image">
+    </div>
+</body>
+</html>

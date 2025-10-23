@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SMILE Mentor - View Records</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        table, th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background-color: #f2f2f2; }
+        h1 { color: #333; }
+        .download-btn { margin-top: 20px; }
+        .pagination, .per-page { margin-top: 20px; }
+        .pagination a, .per-page a { margin: 0 5px; text-decoration: none; color: #007BFF; }
+    </style>
+    <script type="text/javascript">
+        // Toggle the visibility of the essay content when the link is clicked.
+        function toggleEssay(id) {
+            var essayDiv = document.getElementById("essay-" + id);
+            if (essayDiv.style.display === "none") {
+                essayDiv.style.display = "block";
+            } else {
+                essayDiv.style.display = "none";
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>SMILE Mentor Records</h1>
+    <a href="/download-records/" class="download-btn">Download as CSV</a>
+    
+    <!-- Per-page selection -->
+    <div class="per-page">
+        Show records per page:
+        <a href="{{ url_for('view_records', per_page=50, page=1) }}">50</a>
+        <a href="{{ url_for('view_records', per_page=100, page=1) }}">100</a>
+        <a href="{{ url_for('view_records', per_page=200, page=1) }}">200</a>
+    </div>
+    
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Education Experience</th>
+            <th>Language</th>
+            <th>School Subjects</th>
+            <th>Book Titles</th>
+            <th>Hobbies</th>
+            <th>Digital Skills</th>
+            <th>Last Writing</th>
+            <th>Interest In</th>
+            <th>Detailed Comments</th>
+            <th>Book Recommendations</th>
+            <th>Research Questions</th>
+            <th>Places to Visit</th>
+            <th>Entrepreneurship Opportunities</th>
+            <th>Essay</th>
+            <th>IP Address</th>
+            <th>Created At</th>
+        </tr>
+        {% for record in records %}
+        <tr>
+            <td>{{ record[0] }}</td>  <!-- ID -->
+            <td>{{ record[1] }}</td>  <!-- Name -->
+            <td>{{ record[2] }}</td>  <!-- Location -->
+            <td>{{ record[3] }}</td>  <!-- Education Experience -->
+            <td>{{ record[4] }}</td>  <!-- Language -->
+            <td>{{ record[5] }}</td>  <!-- School Subjects -->
+            <td>{{ record[6] }}</td>  <!-- Book Titles -->
+            <td>{{ record[7] }}</td>  <!-- Hobbies -->
+            <td>{{ record[8] }}</td>  <!-- Digital Skills -->
+            <td>{{ record[9] }}</td>  <!-- Last Writing -->
+            <td>{{ record[10] }}</td> <!-- Interest In -->
+            <td>{{ record[11] }}</td> <!-- Detailed Comments -->
+            <td>{{ record[12] }}</td> <!-- Book Recommendations -->
+            <td>{{ record[13] }}</td> <!-- Research Questions -->
+            <td>{{ record[14] }}</td> <!-- Places to Visit -->
+            <td>{{ record[15] }}</td> <!-- Entrepreneurship Opportunities -->
+            <td>
+                <a href="#" onclick="toggleEssay('{{ record[0] }}'); return false;">Show Essay</a>
+                <div id="essay-{{ record[0] }}" style="display:none; white-space: pre-wrap;">{{ record[16] }}</div>
+            </td>
+            <td>{{ record[17] }}</td> <!-- IP Address -->
+            <td>{{ record[18] }}</td> <!-- Created At -->
+        </tr>
+        {% endfor %}
+    </table>
+    
+    <!-- Pagination navigation -->
+    <div class="pagination">
+        {% if page > 1 %}
+            <a href="{{ url_for('view_records', page=1, per_page=per_page) }}">First</a>
+            <a href="{{ url_for('view_records', page=page-1, per_page=per_page) }}">Prev</a>
+        {% endif %}
+        
+        Page {{ page }} of {{ total_pages }}
+        
+        {% if page < total_pages %}
+            <a href="{{ url_for('view_records', page=page+1, per_page=per_page) }}">Next</a>
+            <a href="{{ url_for('view_records', page=total_pages, per_page=per_page) }}">Last</a>
+        {% endif %}
+    </div>
+</body>
+</html>
+

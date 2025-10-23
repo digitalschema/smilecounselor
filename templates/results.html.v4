@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMILE COACH2 Personalized Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        h2 {
+            color: #3498db;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .error {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SMILE COACH2 Personalized Report</h1>
+
+        <div class="section">
+            <h2>Detailed Comments</h2>
+            <p>{{ detailed_comments | default("No detailed comments available.", true) | safe }}</p>
+        </div>
+
+        <div class="section">
+            <h2>Book Recommendations</h2>
+            <p>{{ book_recommendations | default("No book recommendations available.", true) | safe }}</p>
+        </div>
+
+        <div class="section">
+            <h2>Research Questions</h2>
+            <p>{{ research_questions | default("No research questions available.", true) | safe }}</p>
+        </div>
+
+        <div class="section">
+            <h2>Entrepreneurship Opportunities</h2>
+            <p>{{ entrepreneurship_opportunities | default("No entrepreneurship opportunities available.", true) | safe }}</p>
+        </div>
+
+        {% if detailed_comments.startswith("An error occurred") %}
+        <div class="error">
+            <p>{{ detailed_comments }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

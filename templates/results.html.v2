@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SMILE COACH2 Personalized Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #333;
+        }
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        ul {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        ul li {
+            margin-bottom: 10px;
+        }
+        .section {
+            margin-top: 30px;
+        }
+        img {
+            width: 100%;
+            height: auto;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SMILE COACH2 Personalized Report</h1>
+
+        <!-- Detailed Comments Section -->
+        <div class="section">
+            <h2>Detailed Comments</h2>
+            <p>{{ response | safe | replace("\n", "<br>") }}</p>
+        </div>
+
+        <!-- Book Recommendations Section -->
+        <div class="section">
+            <h2>Book Recommendations</h2>
+            <ul>
+                <li>{{ profile['book_titles'][0] if profile['book_titles'][0] else 'No book recommendation provided' }}</li>
+                <li>{{ profile['book_titles'][1] if profile['book_titles'][1] else 'No book recommendation provided' }}</li>
+            </ul>
+        </div>
+
+        <!-- Suggested Locations Section -->
+        <div class="section">
+            <h2>Suggested Locations to Visit</h2>
+            <p>{{ response | safe | replace("\n", "<br>") }}</p>
+        </div>
+
+        <!-- Research Questions Section -->
+        <div class="section">
+            <h2>Research Questions</h2>
+            <h3>Related to Your Academic Interests:</h3>
+            <p>{{ response | safe | replace("\n", "<br>") }}</p>
+
+            <h3>Creative Research Questions:</h3>
+            <p>{{ response | safe | replace("\n", "<br>") }}</p>
+        </div>
+
+        <!-- Parks and Hiking Trails Section -->
+        <div class="section">
+            <h2>Parks and Hiking Trails</h2>
+            <p>{{ response | safe | replace("\n", "<br>") }}</p>
+        </div>
+
+        <!-- Entrepreneurship Opportunities Section -->
+        <div class="section">
+            <h2>Entrepreneurship Opportunities</h2>
+            <p>{{ response | safe | replace("\n", "<br>") }}</p>
+        </div>
+
+        <img src="https://www.popsci.com/wp-content/uploads/2019/03/18/IMIUZJ2R647LERKSW7FG4EVBGY.jpg" alt="SMILE COACH2 Report Image">
+    </div>
+</body>
+</html>
+

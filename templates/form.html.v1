@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile Form</title>
+</head>
+<body>
+    <h1>SMILE COACH2 User Profile</h1>
+    <form method="POST">
+        Location: <input type="text" name="location" required><br>
+        Grade Level: <input type="text" name="grade_level" required><br>
+        Preferred Language: <input type="text" name="language" required><br>
+        Most Interesting Subjects: <input type="text" name="subject1" required><input type="text" name="subject2" required><br>
+        Most Interesting Book Topics: <input type="text" name="book1" required><input type="text" name="book2" required><br>
+        Hobbies: <input type="text" name="hobbies" required><br>
+        Digital Skills: <input type="text" name="digital_skills" required><br>
+        Last Writing Topic: <input type="text" name="last_writing" required><br>
+        Books Read Last 3 Months: <input type="number" name="books_read" required><br>
+        Writings Done Last 3 Months: <input type="number" name="writings_done" required><br>
+        Preferred Format: <input type="text" name="interest_in" required><br>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
+
